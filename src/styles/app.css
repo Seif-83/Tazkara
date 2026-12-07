@@ -1,4 +1,7 @@
 /* The mockups were fixed 1440x900 screens. The app fills the window instead. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
 html,
 body {
   width: auto;
@@ -8,9 +11,11 @@ body {
 }
 body {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 .foot2 {
   position: static;
@@ -26,13 +31,16 @@ body {
   height: auto;
   max-width: 1500px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: 0 64px 48px;
+  padding: 0 max(64px, env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(64px, env(safe-area-inset-left));
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 button {
   font: inherit;
@@ -40,6 +48,8 @@ button {
   background: none;
   border: 0;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 :focus-visible {
   outline: 2px solid var(--gold);
@@ -127,11 +137,25 @@ button {
 .aud {
   min-height: 0;
 }
+.seatscroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+.seatgrid {
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto;
+}
 .rows {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+.legend-note {
+  margin-left: 26px;
 }
 .nums .numgap {
   width: 34px;
@@ -163,6 +187,9 @@ button {
 }
 
 /* order panel */
+.order .seats {
+  flex-wrap: wrap;
+}
 .order .seats .none {
   border: 1px dashed var(--line);
   color: var(--muted);
@@ -349,7 +376,7 @@ button {
 /* narrower windows */
 @media (max-width: 1180px) {
   .screen {
-    padding: 0 28px 40px;
+    padding: 0 max(28px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left));
   }
   .hero {
     flex-direction: column;
@@ -392,6 +419,282 @@ button {
   .trow {
     flex-wrap: wrap;
     gap: 12px;
+  }
+}
+
+/* tablets & large phones */
+@media (max-width: 768px) {
+  .screen {
+    padding: 0 max(18px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  }
+  .hd {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 16px 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hd .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .hd .nav::-webkit-scrollbar {
+    display: none;
+  }
+  .hd .nav a {
+    white-space: nowrap;
+    padding: 6px 0;
+  }
+  .hd .r {
+    gap: 12px;
+  }
+  .hd .r .pill {
+    padding: 8px 14px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .evbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0 18px;
+  }
+  .evbar h1 {
+    font-size: clamp(28px, 7.5vw, 38px);
+  }
+  .evbar .r {
+    text-align: left;
+    line-height: 1.75;
+  }
+  .aud {
+    padding: 24px 18px 20px;
+  }
+  .foot2 {
+    flex-direction: column;
+    gap: 8px;
+    line-height: 1.65;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* mobile phones (iOS & Android) */
+@media (max-width: 640px) {
+  .screen {
+    padding: 0 max(16px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .hd .r span {
+    display: none;
+  }
+  .hero {
+    padding-top: 18px;
+    gap: 24px;
+  }
+  .poster {
+    height: auto;
+    min-height: 300px;
+    padding: 24px 22px;
+    gap: 24px;
+  }
+  .poster .name {
+    font-size: clamp(40px, 13vw, 60px) !important;
+  }
+  .poster .bot {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .poster .bot .t {
+    font-size: 10px;
+    line-height: 1.9;
+  }
+  .tonight .head {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding-bottom: 12px;
+  }
+  .tonight .head h2 {
+    font-size: 28px;
+  }
+  .show {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 18px 0;
+  }
+  .show .time {
+    width: auto;
+    font-size: 28px;
+  }
+  .show .time small {
+    margin-top: 5px;
+  }
+  .show .cta {
+    align-self: start;
+  }
+  .show .cta .p {
+    font-size: 19px;
+  }
+  .show .info {
+    grid-column: 1 / -1;
+  }
+  .show .info .n {
+    font-size: 22px;
+  }
+  .show .info .m {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 8px;
+  }
+  .dates {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 16px;
+  }
+  .dates .d {
+    min-width: 46px;
+    padding: 10px 2px;
+  }
+  .dates .d .n {
+    font-size: 19px;
+  }
+  .seatzone {
+    gap: 22px;
+    padding-top: 18px;
+  }
+  .aud {
+    padding: 20px 14px 18px;
+  }
+  .stageline {
+    height: 36px;
+    margin-bottom: 18px;
+  }
+  .nums {
+    gap: 6px;
+    padding-left: 24px;
+    margin-bottom: 10px;
+  }
+  .nums span {
+    width: 28px;
+    min-width: 28px;
+  }
+  .nums .numgap,
+  .ais {
+    width: 16px;
+    min-width: 16px;
+  }
+  .rowz {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .rowz .rl {
+    width: 18px;
+    min-width: 18px;
+  }
+  .st {
+    width: 28px;
+    min-width: 28px;
+    height: 26px;
+  }
+  .legend {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px 16px;
+    padding-top: 14px;
+  }
+  .legend-note {
+    margin-left: 0;
+    width: 100%;
+  }
+  .order {
+    padding: 22px 18px 18px;
+  }
+  .order .pay {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tk {
+    padding-bottom: 16px;
+  }
+  .tk .lead {
+    margin-bottom: 22px;
+  }
+  .tk .lead h1 {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+  .tkcard .l {
+    padding: 24px 20px;
+  }
+  .tkcard .top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tkcard h2 {
+    font-size: 30px;
+    margin: 18px 0 8px;
+  }
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+  .tkcard .bar {
+    overflow: hidden;
+  }
+  .tkcard .bar svg {
+    width: 100%;
+    height: 100%;
+  }
+  .tkcard .rr {
+    padding: 24px 20px;
+    gap: 16px;
+  }
+  .tkcard .rr .seats {
+    font-size: 32px;
+  }
+  .tkfoot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .trow {
+    gap: 8px 16px;
+    padding: 18px 0;
+  }
+  .trow .oid {
+    width: auto;
+  }
+  .trow .ttl {
+    flex: 1 1 100%;
+    font-size: 22px;
+  }
+  .trow .meta {
+    flex: 1 1 100%;
+  }
+  .rcard {
+    padding: 22px 18px;
+  }
+  .rcard h3 {
+    font-size: 24px;
+  }
+  .rcard .stats {
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    margin-top: 18px;
+  }
+  .toast {
+    width: calc(100vw - 32px);
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    padding: 12px 16px;
+    text-align: center;
   }
 }
 
